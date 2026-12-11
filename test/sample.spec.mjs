@@ -23,7 +23,7 @@ test('production Sample mode: first screen, one-click results, one-page memo, an
   await expect(page.getByRole('button', { name: 'Enable local AI' })).toHaveAccessibleDescription(/Optional AI.*about 0.66 GB.*disappears when you close the page/);
   await expect(page.getByText('Your text stays on this device')).toBeVisible();
   await expect(page.getByText('Free to use')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Try a fictional example' })).toBeInViewport();
+  await expect(page.getByRole('button', { name: 'Try an example' })).toBeInViewport();
   for (const file of ['llms.txt', 'agent.json']) {
     const response = await page.request.get(projectPath + file);
     expect(response.ok()).toBe(true);
@@ -38,14 +38,14 @@ test('production Sample mode: first screen, one-click results, one-page memo, an
     }, { once: true, capture: true }));
   }
 
-  await page.getByRole('button', { name: 'Try a fictional example' }).click();
+  await page.getByRole('button', { name: 'Try an example' }).click();
   const resultsLink = page.getByRole('link', { name: '3 possible matches found · See results' });
   await expect(resultsLink).toHaveAttribute('href', '#evidence');
   await expect(page.locator('#evidence')).toBeFocused();
   await expect(page.locator('#result-summary')).toContainText('3 possible matches found.');
   await expect(page.locator('#result-summary')).toBeInViewport({ ratio: 1 });
   await expect(page.locator('#evidence').getByRole('heading', { name: 'How your answers match the scholarship criteria' })).toBeVisible();
-  await expect(page.getByText('Fictional example loaded', { exact: true })).toBeVisible();
+  await expect(page.getByText('Example loaded', { exact: true })).toBeVisible();
   await expect(page.getByText('3 of 4 recognized criteria have possible matches.')).toBeVisible();
   await expect(page.locator('#result-origin')).toContainText('CPU-generated');
   await expect(page.locator('#questions textarea')).toHaveCount(3);
@@ -87,7 +87,7 @@ test('production Sample mode: first screen, one-click results, one-page memo, an
   await expect(page.locator('#evidence')).toBeHidden();
   await expect(resultsLink).toBeHidden();
   await expect(page.locator('#memo-body')).toBeEmpty();
-  await expect(page.getByText('Fictional preview', { exact: true })).toBeVisible();
+  await expect(page.getByText('Sample preview', { exact: true })).toBeVisible();
   expect(await page.evaluate(async () => ({
     local: localStorage.length,
     session: sessionStorage.length,
@@ -103,7 +103,7 @@ test('editing a result clears stale output and a pasted brief works without WebG
   await page.getByRole('button', { name: 'Enable local AI' }).click();
   await expect(page.locator('#device-note')).toContainText('WebGPU is unavailable');
   await expect(page.getByText('Sample mode', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Try a fictional example' }).click();
+  await page.getByRole('button', { name: 'Try an example' }).click();
   await page.locator('#brief').fill('Review criteria:\nLeadership\nCommunication');
   await expect(page.locator('#evidence')).toBeHidden();
   await expect(page.locator('#example-results')).toBeHidden();
@@ -138,7 +138,7 @@ test('editing a result clears stale output and a pasted brief works without WebG
 test('mobile opening fits the viewport and the sample action leads to its outline', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(projectPath);
-  await expect(page.getByRole('button', { name: 'Try a fictional example' })).toBeInViewport();
+  await expect(page.getByRole('button', { name: 'Try an example' })).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   for (const width of [320, 375]) {
     await page.setViewportSize({ width, height: 760 });
@@ -148,7 +148,7 @@ test('mobile opening fits the viewport and the sample action leads to its outlin
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   if (screenshotDir) await page.screenshot({ path: `${screenshotDir}/04-opening-mobile.png` });
-  await page.getByRole('button', { name: 'Try a fictional example' }).click();
+  await page.getByRole('button', { name: 'Try an example' }).click();
   await expect(page.locator('#result-summary')).toBeInViewport({ ratio: 1 });
   await page.getByRole('link', { name: '3 possible matches found · See results' }).click();
   await expect(page).toHaveURL(/#evidence$/);

@@ -53,7 +53,7 @@ function addSource(parent: HTMLElement, source: Source) {
   add(quote, 'cite', `Answer ${source.answer} · ${source.id}`, 'source-ref');
 }
 
-for (const item of scholarships) select.add(new Option(`${item.name} (fictional)`, item.id), select.length - 1);
+for (const item of scholarships) select.add(new Option(`${item.name} (sample)`, item.id), select.length - 1);
 const questions = get('questions');
 const questionLabels: HTMLSpanElement[] = [];
 for (let i = 0; i < 3; i += 1) {
@@ -114,7 +114,7 @@ function finishJob(current: Coach) {
 }
 
 function resetPreview() {
-  get('preview-badge').textContent = 'Fictional preview';
+  get('preview-badge').textContent = 'Sample preview';
   get('preview-quote').textContent = `“${example.answers[0]}”`;
   get('preview-criterion').textContent = 'Communication';
   get('preview-caption').hidden = false;
@@ -142,7 +142,7 @@ function invalidate(briefChanged: boolean, editedAnswer?: HTMLTextAreaElement) {
   if (wasSample || (briefChanged && aiQuestionsFrom !== brief.value)) startQuestions();
   isSample = false;
   resetResult();
-  formMessage.textContent = wasSample ? 'The other fictional answers were cleared.' : '';
+  formMessage.textContent = wasSample ? 'The other sample answers were cleared.' : '';
   refreshControls();
 }
 
@@ -201,7 +201,7 @@ function renderResult(result: Analysis, origin: string, failedSample = false) {
   const quote = matched[0]?.evidence[0];
   // The sample action updates its hero preview. Personal answers stay in the workspace.
   if (isSample && quote) {
-    get('preview-badge').textContent = 'Fictional example loaded';
+    get('preview-badge').textContent = 'Example loaded';
     get('preview-quote').textContent = `“${quote.quote}”`;
     get('preview-criterion').textContent = matched[0].label;
     get('preview-caption').hidden = true;
@@ -210,7 +210,7 @@ function renderResult(result: Analysis, origin: string, failedSample = false) {
 
   get('result-origin').textContent = origin;
   get('memo-badge').textContent = isSample || scholarships.some(item => item.id === select.value)
-    ? 'One-page handout · Fictional scholarship' : 'One-page handout';
+    ? 'One-page handout · Sample scholarship' : 'One-page handout';
   const cards = get('match-cards');
   cards.replaceChildren();
   if (!result.mapping.length) add(cards, 'p', 'No supported criteria were identified in the text. Keep your answers and try a clearer rubric.', 'field-note');
@@ -251,11 +251,11 @@ tryExample.addEventListener('click', () => {
   formMessage.textContent = '';
   const generated = fixture?.modelId === modelId ? fixture : null;
   if (generated) {
-    setQuestions(readQuestions(generated), 'Fictional example · Questions generated with the same model on a CPU.');
-    renderResult(applyPlan(result, generated.plan), 'Fictional example · CPU-generated AI outline order · Rule-based matches and verbatim quotes.');
+    setQuestions(readQuestions(generated), 'Example · Questions generated with the same model on a CPU.');
+    renderResult(applyPlan(result, generated.plan), 'Example · CPU-generated AI outline order · Rule-based matches and verbatim quotes.');
   } else {
     setQuestions(fallbackQuestions, 'CPU-generated sample questions unavailable. Showing starter questions.');
-    renderResult({ ...result, outline: [] }, 'Fictional example · Rule-based matches.', true);
+    renderResult({ ...result, outline: [] }, 'Example · Rule-based matches.', true);
   }
   refreshControls();
   evidence.focus({ preventScroll: true });
@@ -337,7 +337,7 @@ async function startLocal() {
     const adapter = await navigator.gpu?.requestAdapter();
     if (attempt !== loadVersion) return;
     if (!adapter) {
-      deviceNote.textContent = 'Try the fictional example or use your own text. WebGPU is unavailable.';
+      deviceNote.textContent = 'Try the example or use your own text. WebGPU is unavailable.';
       announce(deviceNote.textContent);
       return;
     }

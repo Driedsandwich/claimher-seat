@@ -5,11 +5,11 @@ import { analyze, applyPlan, extractCriteria, limits } from '../src/core.mjs';
 import { example, scholarships } from '../src/samples.mjs';
 import { modelId, readQuestions } from '../src/prompts.mjs';
 
-test('eight distinct fictional briefs each identify review criteria', () => {
+test('eight distinct practice briefs each identify review criteria', () => {
   assert.equal(scholarships.length, 8);
   assert.equal(new Set(scholarships.map(item => item.id)).size, 8);
   for (const item of scholarships) {
-    assert.match(item.brief, /fictional/i);
+    assert.match(item.brief, /^Practice brief\./);
     assert(extractCriteria(item.brief).length >= 2, item.id);
   }
 });
@@ -84,7 +84,7 @@ test('blocks malformed and identifying questions before rendering', () => {
   assert.throws(() => readQuestions({ questions: ['Enter details', 'What did you do?', 'How did it go?'] }));
 });
 
-test('the stored CPU run validates with the catalog model and exact fictional input', () => {
+test('the stored CPU run validates with the catalog model and exact sample input', () => {
   const fixture = JSON.parse(readFileSync(new URL('../src/sample-generated.json', import.meta.url), 'utf8'));
   assert.equal(fixture.modelId, modelId);
   assert.equal(readQuestions(fixture).length, 3);

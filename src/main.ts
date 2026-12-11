@@ -17,6 +17,7 @@ const removeModel = get<HTMLButtonElement>('remove-model');
 const ask = get<HTMLButtonElement>('ask');
 const build = get<HTMLButtonElement>('build');
 const tryExample = get<HTMLButtonElement>('try-example');
+const exampleResults = get<HTMLAnchorElement>('example-results');
 const evidence = get('evidence');
 const deviceNote = get('device-note');
 const formMessage = get('form-message');
@@ -70,7 +71,7 @@ for (let i = 0; i < 3; i += 1) {
   answer.maxLength = limits.answer;
   answer.placeholder = 'Write a sentence or two.';
   answer.autocomplete = 'off';
-  answer.setAttribute('aria-describedby', 'story-privacy');
+  answer.setAttribute('aria-describedby', 'story-note story-privacy');
   answers.push(answer);
   answer.addEventListener('input', () => invalidate(false, answer));
 }
@@ -122,7 +123,8 @@ function resetPreview() {
 
 function resetResult() {
   evidence.hidden = true;
-  for (const id of ['match-cards', 'outline-lines', 'outline-empty', 'memo-body', 'result-origin']) get(id).replaceChildren();
+  exampleResults.hidden = true;
+  for (const id of ['match-cards', 'outline-lines', 'outline-empty', 'memo-body', 'result-origin', 'result-summary', 'example-count']) get(id).replaceChildren();
   const overview = get('map-overview');
   overview.replaceChildren();
   add(overview, 'p', 'Your brief and story meet here. Each possible match will show the exact words it came from.');
@@ -183,6 +185,12 @@ function drawMemo(result: Analysis) {
 
 function renderResult(result: Analysis, origin: string, failedSample = false) {
   const matched = result.mapping.filter(item => item.evidence.length);
+  const count = `${matched.length} possible ${matched.length === 1 ? 'match' : 'matches'} found`;
+  get('result-summary').textContent = `${count}. Review the matches, essay outline, and teacher request below.`;
+  if (isSample) {
+    get('example-count').textContent = count;
+    exampleResults.hidden = false;
+  }
   const overview = get('map-overview');
   overview.replaceChildren();
   if (result.mapping.length) add(overview, 'p', `${matched.length} of ${result.mapping.length} recognized criteria have possible matches.`);
@@ -247,10 +255,12 @@ tryExample.addEventListener('click', () => {
     renderResult(applyPlan(result, generated.plan), 'Fictional example · CPU-generated AI outline order · Rule-based matches and verbatim quotes.');
   } else {
     setQuestions(fallbackQuestions, 'CPU-generated sample questions unavailable. Showing starter questions.');
-    renderResult({ ...result, outline: [] }, 'Fictional example · Rule-based evidence map.', true);
+    renderResult({ ...result, outline: [] }, 'Fictional example · Rule-based matches.', true);
   }
   refreshControls();
-  announce('Fictional example loaded. The evidence map and teacher memo are available.');
+  evidence.focus({ preventScroll: true });
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  evidence.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
 });
 
 ask.addEventListener('click', async () => {
@@ -327,7 +337,7 @@ async function startLocal() {
     const adapter = await navigator.gpu?.requestAdapter();
     if (attempt !== loadVersion) return;
     if (!adapter) {
-      deviceNote.textContent = 'WebGPU is unavailable. Try the fictional example or use the rules-based map.';
+      deviceNote.textContent = 'Try the fictional example or use your own text. WebGPU is unavailable.';
       announce(deviceNote.textContent);
       return;
     }
@@ -346,7 +356,7 @@ async function startLocal() {
     if (attempt !== loadVersion) return;
     coach?.close();
     coach = undefined;
-    deviceNote.textContent = 'Local AI could not load. The fictional example and rule-based map are available.';
+    deviceNote.textContent = 'You can still try the example or use your own text. Local AI could not load.';
     announce(deviceNote.textContent);
   } finally {
     if (attempt === loadVersion) {

@@ -1,6 +1,6 @@
 {
   "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
-  "loadMs": 170.10000000149012,
-  "domContentLoadedMs": 85.10000000149012,
-  "sampleClickToPaintWindowMs": 66.80000000074506
+  "loadMs": 65.40000000223517,
+  "domContentLoadedMs": 37.80000000074506,
+  "sampleClickToPaintWindowMs": 23.600000001490116
 }

@@ -31,6 +31,8 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
+`npm run build` type-checks the TypeScript (`tsc --noEmit`) before Vite builds the site.
+
 Use `npm run preview` to open the built site locally. `dist/` is the ready-to-serve artifact. Vite uses relative asset and worker URLs. The Playwright suite serves the built files at `/claimher-seat/` and uses Chromium with no WebGPU. Use `CLAIMHER_CHROMIUM=/absolute/path/to/chromium` to run against a locally installed Chromium, or set `CLAIMHER_SCREEN_DIR=screens` to capture the tested screens and timing.
 
 After review, add these files to your repository and choose **GitHub Actions** under **Settings → Pages → Build and deployment**. Run **Publish ClaimHer Seat to Pages** manually from Actions. The workflow tests and builds the project before deploying `dist/`. Add the resulting Pages link and repository URL to the submission, and record a 2–3 minute video using the [demo script](DEMO_SCRIPT.md). [Vite Pages deployment guide](https://vite.dev/guide/static-deploy.html)

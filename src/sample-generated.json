@@ -1,0 +1,24 @@
+{
+  "modelId": "LFM2.5-1.2B-Instruct-q4f32_1-MLC",
+  "questions": [
+    "What everyday task did you take on that felt important?",
+    "How did you handle a tricky part of that responsibility?",
+    "What did you learn from a challenge you faced?"
+  ],
+  "plan": {
+    "order": [
+      {
+        "criterion": "communication",
+        "source": "A1.1"
+      },
+      {
+        "criterion": "initiative",
+        "source": "A2.1"
+      },
+      {
+        "criterion": "problem-solving",
+        "source": "A3.1"
+      }
+    ]
+  }
+}

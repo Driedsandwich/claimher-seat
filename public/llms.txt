@@ -4,7 +4,7 @@
 
 - [Agent capability manifest](./agent.json): JSON schema, output fields, and local entry points.
 - [Web workspace](./): Try a one-click example, or add an English brief and story notes.
-- Local CLI: `node scripts/cli.mjs [input.json|-]` from the repository root after `npm ci`.
+- Local CLI: clone https://github.com/Driedsandwich/claimher-seat, then run `node scripts/cli.mjs [input.json|-]` from the repository root after `npm ci`.
 - Local MCP: start `node scripts/mcp.mjs` over stdio and call `map_scholarship_evidence`.
 - Input: a scholarship brief and 1–12 story notes. Leave out personal or sensitive information.
 - Output: recognized criteria, verbatim possible evidence, gaps, and a quote-backed essay outline. Matching is approximate and is for writing support. The deterministic tool has no network or LLM dependency.

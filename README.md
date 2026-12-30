@@ -2,11 +2,11 @@
 
 **Education & Opportunity** · Free to use · Runs on your device
 
-High-school girls whose parents did not attend college and girls from immigrant families, can feel they have little to write about if they have never held a formal title or won an award. ClaimHer Seat helps them notice the skills in things they already do, such as translating a school message, caring for siblings, or organizing a shift. It connects their exact words to a scholarship rubric, turns those details into an essay plan, and prepares a one-page recommendation request for a teacher.
+High-school girls whose parents did not attend college and girls from immigrant families can feel they have little to write about if they have never held a formal title or won an award. ClaimHer Seat helps them notice the skills in things they already do, such as translating a school message, caring for siblings, or organizing a shift. It connects their exact words to a scholarship rubric, turns those details into an essay plan, and prepares a one-page recommendation request for a teacher.
 
 ## Try it in 30 seconds
 
-1. Press **Try an example**. Sample mode fills in a sample brief and three short answers. A **3 possible matches found · See results** link appears beside the button, and the page scrolls to the results summary.
+1. Open [ClaimHer Seat](https://driedsandwich.github.io/claimher-seat/) and press **Try an example**. Sample mode fills in a sample brief and three short answers. A **3 possible matches found · See results** link appears beside the button, and the page scrolls to the results summary.
 2. Under **How your answers match the scholarship criteria**, look at the Communication match, then check its original sentence and the Resilience gap. The essay outline appears beside or below the matches.
 3. Follow **Go to teacher memo** for a handout that can be printed or saved to PDF. Use **Clear session** to remove the draft from the page.
 
@@ -35,7 +35,7 @@ npm run test:e2e
 
 Use `npm run preview` to open the built site locally. `dist/` is the ready-to-serve artifact. Vite uses relative asset and worker URLs. The Playwright suite serves the built files at `/claimher-seat/` and uses Chromium with no WebGPU. Use `CLAIMHER_CHROMIUM=/absolute/path/to/chromium` to run against a locally installed Chromium, or set `CLAIMHER_SCREEN_DIR=screens` to capture the tested screens and timing.
 
-After review, add these files to your repository and choose **GitHub Actions** under **Settings → Pages → Build and deployment**. Run **Publish ClaimHer Seat to Pages** manually from Actions. The workflow tests and builds the project before deploying `dist/`. Add the resulting Pages link and repository URL to the submission, and record a 2–3 minute video using the [demo script](DEMO_SCRIPT.md). [Vite Pages deployment guide](https://vite.dev/guide/static-deploy.html)
+To publish your own copy, fork the repository and choose **GitHub Actions** under **Settings → Pages → Build and deployment**. Run **Publish ClaimHer Seat to Pages** manually from Actions. The workflow tests and builds the project before deploying `dist/`. [Vite Pages deployment guide](https://vite.dev/guide/static-deploy.html)
 
 ## Local agent tools
 
@@ -67,9 +67,9 @@ The script runs a local process with CPU-only inference, four threads, seed 33 a
 
 The briefs and applicant stories are examples. This is a writing aid for English text. It recognizes a limited vocabulary of criteria and can miss an example or suggest a weak match. Check the original rubric, the meaning of each quote, and the submission requirements yourself. The app does not determine eligibility, give legal advice or a diagnosis, or guarantee any application or safety outcome. Leave out names, contact details, health information and other sensitive details.
 
-## Submission description
+## Summary and AI disclosure
 
-**ClaimHer Seat** helps high-school girls who are first-generation college applicants or come from immigrant families see what their everyday responsibilities can show in a scholarship application. In one click, judges can follow a sample answer from a student's exact words to a possible rubric match, a quote-backed essay outline, and a one-page teacher recommendation request. A small on-device language model writes tailored interview questions and orders evidence. A shared rule module keeps claims traceable and also powers a local CLI and MCP tool. The app is free to use, with no account or inference service.
+**ClaimHer Seat** helps high-school girls who are first-generation college applicants or come from immigrant families see what their everyday responsibilities can show in a scholarship application. In one click, you can follow a sample answer from a student's exact words to a possible rubric match, a quote-backed essay outline, and a one-page teacher recommendation request. A small on-device language model writes tailored interview questions and orders evidence. A shared rule module keeps claims traceable and also powers a local CLI and MCP tool. The app is free to use, with no account or inference service.
 
 **AI disclosure.** AI tools assisted with implementation, mockup generation, documentation, and the practice materials. The app's runtime AI is local WebLLM. Its bundled example was generated on a CPU with the same original model weights.
 

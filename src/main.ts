@@ -139,7 +139,7 @@ function invalidate(briefChanged: boolean, editedAnswer?: HTMLTextAreaElement) {
       if (answer !== editedAnswer) answer.value = '';
     }
   }
-  if (wasSample || (briefChanged && aiQuestionsFrom !== brief.value)) startQuestions();
+  if ((wasSample || briefChanged) && aiQuestionsFrom !== brief.value) startQuestions();
   isSample = false;
   resetResult();
   formMessage.textContent = wasSample ? 'The other sample answers were cleared.' : '';
@@ -241,6 +241,8 @@ function renderResult(result: Analysis, origin: string, failedSample = false) {
 }
 
 tryExample.addEventListener('click', () => {
+  const hasDraft = (select.value === 'custom' && brief.value.trim()) || answers.some(answer => answer.value.trim());
+  if (!isSample && hasDraft && !window.confirm('Replace your brief and answers with the example? Your draft will be lost.')) return;
   version += 1;
   isSample = true;
   select.value = scholarshipId;
@@ -402,8 +404,11 @@ get('clear').addEventListener('click', () => {
   coach = undefined;
   if (modelState !== 'removing') modelState = 'off';
   select.value = '';
-  brief.value = '';
-  for (const answer of answers) answer.value = '';
+  for (const field of [brief, ...answers]) {
+    field.value = '';
+    // Reinsert even empty fields so Chromium drops undo entries from the previous session.
+    field.replaceWith(field);
+  }
   startQuestions();
   resetResult();
   formMessage.textContent = '';
@@ -418,11 +423,14 @@ get('print-memo').addEventListener('click', () => {
 
 refreshControls();
 
-void window.caches?.has('webllm/model').then(async exists => {
-  if (!exists) return;
-  const cache = await caches.open('webllm/model');
-  if ((await cache.keys()).some(request => request.url.includes(modelId))) {
+void window.caches?.keys().then(async names => {
+  // An interrupted download can leave the config before any model weights arrive.
+  for (const name of ['webllm/model', 'webllm/config']) {
+    if (!names.includes(name)) continue;
+    const cache = await caches.open(name);
+    if (!(await cache.keys()).some(request => request.url.includes(modelId))) continue;
     modelRequested = true;
     refreshControls();
+    break;
   }
 }).catch(() => {});
